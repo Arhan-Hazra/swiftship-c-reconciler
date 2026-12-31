@@ -47,7 +47,7 @@ Expected output:
 
 ## Live Dashboard (`index.html`)
 
-Serve the repository over HTTP (required for `fetch('dashboard_data.json')`):
+To serve the repository over HTTP (required for `fetch('dashboard_data.json')`):
 
 ```bash
 npx serve -l 8080
@@ -61,5 +61,3 @@ Open `http://localhost:8080` to use:
 - **Quarantine Queue (Edit & Replay):** Fix malformed records inline and replay them live.
 - **One-Click Copy Email:** View the generated **Carrier Dispute Notice** and **Customer Update Email** and click **Copy Email** (`navigator.clipboard.writeText`, changing to `Copied!`).
 
-### Deploy to Vercel
-Push this repository (including `index.html` and `dashboard_data.json`) to GitHub and import it in **Vercel** with Framework Preset **Other** and output directory `.` (zero login or API keys required).
