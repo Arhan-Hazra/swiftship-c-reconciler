@@ -1,0 +1,40 @@
+========================================================================
+PART C: TOP 3 EXCEPTION ROOT CAUSES
+========================================================================
+1. ORD-1012 (ORPHAN_OR_CONFLICT | FedEx | Enterprise): Order is Cancelled in ERP but tracking shows Delivered (2026-12-26 02:00). Impact: $5,196.59.
+2. ORD-9904 (ORPHAN_OR_CONFLICT | Unknown | Unknown): Orphan invoice INV-5058 ($1,250.00) with no matching ERP order. Impact: $1,250.00.
+3. ORD-1039 (SLA_BREACH | XPO | Enterprise): [Enterprise] Past promised window (2026-12-26 11:00) by 59h and still not delivered. Impact: $1,244.52.
+
+========================================================================
+EMAIL 1: CARRIER DISPUTE NOTICE (READY TO SEND)
+========================================================================
+To: Billing Disputes Team <disputes@carrier.example.com>
+Subject: Formal Billing Dispute - Order ORD-1037 ($961.90)
+
+Hello UPS Billing Team,
+
+Our automated reconciliation flagged an overcharge on Order ORD-1037.
+Details: Duplicate invoice INV-5039 billed $961.90 for order ORD-1037.
+Total disputed amount: $961.90.
+
+Please issue a credit memo for $961.90 or provide written justification within 5 business days.
+
+Regards,
+SwiftShip Logistics Operations
+
+========================================================================
+EMAIL 2: CUSTOMER UPDATE (READY TO SEND)
+========================================================================
+To: Account Stakeholder (Enterprise Tier)
+Subject: Proactive Delivery Update - Order ORD-1039
+
+Hello,
+
+We are writing to provide a proactive update regarding Order ORD-1039 (Carrier: XPO).
+Status: [Enterprise] Past promised window (2026-12-26 11:00) by 59h and still not delivered.
+Estimated SLA credit / exposure: $1,244.52.
+
+Our operations team has escalated this shipment and will confirm final resolution shortly.
+
+Best regards,
+SwiftShip Logistics Customer Operations

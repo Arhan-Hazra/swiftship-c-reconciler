@@ -1,0 +1,346 @@
+{
+  "kpis": {
+    "total_orders": 55,
+    "total_tracks": 173,
+    "total_invoices": 58,
+    "total_exceptions": 28,
+    "total_at_risk_cents": 1896382,
+    "sla_breach_count": 12,
+    "sla_breach_rate_pct": 21.8,
+    "overcharge_cents": 520716,
+    "quarantined_count": 4
+  },
+  "by_exception": [
+    {"type": "SLA_BREACH", "count": 12, "impact_cents": 701007},
+    {"type": "BILLING_OVERCHARGE", "count": 11, "impact_cents": 520716},
+    {"type": "STALLED_SHIPMENT", "count": 0, "impact_cents": 0},
+    {"type": "ORPHAN_OR_CONFLICT", "count": 5, "impact_cents": 674659}
+  ],
+  "by_carrier": [
+    {"carrier": "FedEx", "count": 9, "impact_cents": 803970},
+    {"carrier": "Unknown", "count": 4, "impact_cents": 155000},
+    {"carrier": "XPO", "count": 6, "impact_cents": 442847},
+    {"carrier": "UPS", "count": 5, "impact_cents": 316656},
+    {"carrier": "DHL", "count": 4, "impact_cents": 177909}
+  ],
+  "exceptions": [
+    {
+      "order_id": "ORD-1012",
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "FedEx",
+      "tier": "Enterprise",
+      "impact_cents": 519659,
+      "reason": "Order is Cancelled in ERP but tracking shows Delivered (2026-12-26 02:00).",
+      "erp": {"promised": "2026-12-27 08:00", "value_cents": 519659, "status": "Cancelled"},
+      "tracking": [{"event_id": "EVT-1036", "time": "2026-12-25 08:00", "status": "PickedUp"}, {"event_id": "EVT-1037", "time": "2026-12-26 02:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5012", "billed_cents": 62359, "contracted_cents": 62359, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-9904",
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "Unknown",
+      "tier": "Unknown",
+      "impact_cents": 125000,
+      "reason": "Orphan invoice INV-5058 ($1,250.00) with no matching ERP order.",
+      "erp": null,
+      "tracking": [],
+      "invoices": [{"invoice_id": "INV-5058", "billed_cents": 125000, "contracted_cents": 90000, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1039",
+      "type": "SLA_BREACH",
+      "carrier": "XPO",
+      "tier": "Enterprise",
+      "impact_cents": 124452,
+      "reason": "[Enterprise] Past promised window (2026-12-26 11:00) by 59h and still not delivered.",
+      "erp": {"promised": "2026-12-26 11:00", "value_cents": 829685, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1118", "time": "2026-12-27 03:00", "status": "PickedUp"}, {"event_id": "EVT-1119", "time": "2026-12-27 15:00", "status": "InTransit"}, {"event_id": "EVT-1120", "time": "2026-12-26 19:00", "status": "PickedUp"}],
+      "invoices": [{"invoice_id": "INV-5041", "billed_cents": 99562, "contracted_cents": 99562, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1015",
+      "type": "SLA_BREACH",
+      "carrier": "XPO",
+      "tier": "Enterprise",
+      "impact_cents": 96809,
+      "reason": "[Enterprise] Past promised window (2026-12-23 11:00) by 131h and still not delivered.",
+      "erp": {"promised": "2026-12-23 11:00", "value_cents": 645399, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1044", "time": "2026-12-26 23:00", "status": "PickedUp"}, {"event_id": "EVT-1045", "time": "2026-12-27 11:00", "status": "InTransit"}, {"event_id": "EVT-1046", "time": "2026-12-26 15:00", "status": "PickedUp"}],
+      "invoices": [{"invoice_id": "INV-5015", "billed_cents": 77448, "contracted_cents": 77448, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1037",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "UPS",
+      "tier": "Standard",
+      "impact_cents": 96190,
+      "reason": "Duplicate invoice INV-5039 billed $961.90 for order ORD-1037.",
+      "erp": {"promised": "2026-12-24 09:00", "value_cents": 801582, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1112", "time": "2026-12-22 09:00", "status": "PickedUp"}, {"event_id": "EVT-1113", "time": "2026-12-23 01:00", "status": "InTransit"}, {"event_id": "EVT-1114", "time": "2026-12-24 05:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5038", "billed_cents": 96190, "contracted_cents": 96190, "status": "Billed"}, {"invoice_id": "INV-5039", "billed_cents": 96190, "contracted_cents": 96190, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1019",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "XPO",
+      "tier": "Standard",
+      "impact_cents": 94104,
+      "reason": "Duplicate invoice INV-5020 billed $941.04 for order ORD-1019.",
+      "erp": {"promised": "2026-12-27 15:00", "value_cents": 784204, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1056", "time": "2026-12-25 15:00", "status": "PickedUp"}, {"event_id": "EVT-1057", "time": "2026-12-26 07:00", "status": "InTransit"}, {"event_id": "EVT-1058", "time": "2026-12-27 11:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5019", "billed_cents": 94104, "contracted_cents": 94104, "status": "Billed"}, {"invoice_id": "INV-5020", "billed_cents": 94104, "contracted_cents": 94104, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1018",
+      "type": "SLA_BREACH",
+      "carrier": "DHL",
+      "tier": "Enterprise",
+      "impact_cents": 88899,
+      "reason": "[Enterprise] Delivered 32h after promised window (2026-12-26 14:00 vs 2026-12-27 22:00).",
+      "erp": {"promised": "2026-12-26 14:00", "value_cents": 592661, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1053", "time": "2026-12-24 14:00", "status": "PickedUp"}, {"event_id": "EVT-1054", "time": "2026-12-25 10:00", "status": "InTransit"}, {"event_id": "EVT-1055", "time": "2026-12-27 22:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5018", "billed_cents": 71119, "contracted_cents": 71119, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1033",
+      "type": "SLA_BREACH",
+      "carrier": "UPS",
+      "tier": "Enterprise",
+      "impact_cents": 81977,
+      "reason": "[Enterprise] Delivered 23h after promised window (2026-12-27 17:00 vs 2026-12-28 16:00).",
+      "erp": {"promised": "2026-12-27 17:00", "value_cents": 546518, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1099", "time": "2026-12-25 17:00", "status": "PickedUp"}, {"event_id": "EVT-1100", "time": "2026-12-26 13:00", "status": "InTransit"}, {"event_id": "EVT-1101", "time": "2026-12-28 16:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5034", "billed_cents": 65582, "contracted_cents": 65582, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1009",
+      "type": "SLA_BREACH",
+      "carrier": "UPS",
+      "tier": "Enterprise",
+      "impact_cents": 67060,
+      "reason": "[Enterprise] Delivered 23h after promised window (2026-12-24 17:00 vs 2026-12-25 16:00).",
+      "erp": {"promised": "2026-12-24 17:00", "value_cents": 447072, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1026", "time": "2026-12-22 17:00", "status": "PickedUp"}, {"event_id": "EVT-1027", "time": "2026-12-23 13:00", "status": "InTransit"}, {"event_id": "EVT-1028", "time": "2026-12-25 16:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5009", "billed_cents": 53649, "contracted_cents": 53649, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1012",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "FedEx",
+      "tier": "Enterprise",
+      "impact_cents": 62359,
+      "reason": "Invoice INV-5012 billed $623.59 for a Cancelled order.",
+      "erp": {"promised": "2026-12-27 08:00", "value_cents": 519659, "status": "Cancelled"},
+      "tracking": [{"event_id": "EVT-1036", "time": "2026-12-25 08:00", "status": "PickedUp"}, {"event_id": "EVT-1037", "time": "2026-12-26 02:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5012", "billed_cents": 62359, "contracted_cents": 62359, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1051",
+      "type": "SLA_BREACH",
+      "carrier": "XPO",
+      "tier": "Enterprise",
+      "impact_cents": 60308,
+      "reason": "[Enterprise] Past promised window (2026-12-24 11:00) by 107h and still not delivered.",
+      "erp": {"promised": "2026-12-24 11:00", "value_cents": 402057, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1155", "time": "2026-12-26 19:00", "status": "PickedUp"}, {"event_id": "EVT-1156", "time": "2026-12-27 07:00", "status": "InTransit"}, {"event_id": "EVT-1157", "time": "2026-12-26 11:00", "status": "PickedUp"}],
+      "invoices": [{"invoice_id": "INV-5053", "billed_cents": 48247, "contracted_cents": 48247, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1021",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "UPS",
+      "tier": "Enterprise",
+      "impact_cents": 50116,
+      "reason": "Invoice INV-5022 billed $1,438.45 vs contracted $937.29 (+$501.16).",
+      "erp": {"promised": "2026-12-22 17:00", "value_cents": 781062, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1063", "time": "2026-12-20 17:00", "status": "PickedUp"}, {"event_id": "EVT-1064", "time": "2026-12-21 09:00", "status": "InTransit"}, {"event_id": "EVT-1065", "time": "2026-12-22 13:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5022", "billed_cents": 143845, "contracted_cents": 93729, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1048",
+      "type": "SLA_BREACH",
+      "carrier": "FedEx",
+      "tier": "Enterprise",
+      "impact_cents": 48275,
+      "reason": "[Enterprise] Delivered 14h after promised window (2026-12-28 08:00 vs 2026-12-28 22:00).",
+      "erp": {"promised": "2026-12-28 08:00", "value_cents": 321837, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1145", "time": "2026-12-26 08:00", "status": "PickedUp"}, {"event_id": "EVT-1146", "time": "2026-12-27 04:00", "status": "InTransit"}, {"event_id": "EVT-1147", "time": "2026-12-28 22:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5050", "billed_cents": 38620, "contracted_cents": 38620, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1003",
+      "type": "SLA_BREACH",
+      "carrier": "XPO",
+      "tier": "Enterprise",
+      "impact_cents": 47891,
+      "reason": "[Enterprise] Delivered 17h after promised window (2026-12-25 11:00 vs 2026-12-26 04:00).",
+      "erp": {"promised": "2026-12-25 11:00", "value_cents": 319276, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1007", "time": "2026-12-23 11:00", "status": "PickedUp"}, {"event_id": "EVT-1008", "time": "2026-12-24 07:00", "status": "InTransit"}, {"event_id": "EVT-1009", "time": "2026-12-26 04:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5003", "billed_cents": 38313, "contracted_cents": 38313, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1006",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "DHL",
+      "tier": "Enterprise",
+      "impact_cents": 44994,
+      "reason": "Invoice INV-5006 billed $1,252.41 vs contracted $802.47 (+$449.94).",
+      "erp": {"promised": "2026-12-28 14:00", "value_cents": 668729, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1017", "time": "2026-12-26 14:00", "status": "PickedUp"}, {"event_id": "EVT-1018", "time": "2026-12-27 06:00", "status": "InTransit"}, {"event_id": "EVT-1019", "time": "2026-12-28 10:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5006", "billed_cents": 125241, "contracted_cents": 80247, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1036",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "FedEx",
+      "tier": "Enterprise",
+      "impact_cents": 40049,
+      "reason": "Invoice INV-5037 billed $1,072.82 vs contracted $672.33 (+$400.49).",
+      "erp": {"promised": "2026-12-23 08:00", "value_cents": 560275, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1109", "time": "2026-12-21 08:00", "status": "PickedUp"}, {"event_id": "EVT-1110", "time": "2026-12-22 00:00", "status": "InTransit"}, {"event_id": "EVT-1111", "time": "2026-12-23 04:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5037", "billed_cents": 107282, "contracted_cents": 67233, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1044",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "FedEx",
+      "tier": "Standard",
+      "impact_cents": 39812,
+      "reason": "Invoice INV-5046 billed $398.12 for a Cancelled order.",
+      "erp": {"promised": "2026-12-24 16:00", "value_cents": 331768, "status": "Cancelled"},
+      "tracking": [{"event_id": "EVT-1134", "time": "2026-12-22 16:00", "status": "Cancelled"}],
+      "invoices": [{"invoice_id": "INV-5046", "billed_cents": 39812, "contracted_cents": 39812, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1024",
+      "type": "SLA_BREACH",
+      "carrier": "FedEx",
+      "tier": "Enterprise",
+      "impact_cents": 32290,
+      "reason": "[Enterprise] Delivered 14h after promised window (2026-12-25 08:00 vs 2026-12-25 22:00).",
+      "erp": {"promised": "2026-12-25 08:00", "value_cents": 215267, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1072", "time": "2026-12-23 08:00", "status": "PickedUp"}, {"event_id": "EVT-1073", "time": "2026-12-24 04:00", "status": "InTransit"}, {"event_id": "EVT-1074", "time": "2026-12-25 22:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5025", "billed_cents": 25832, "contracted_cents": 25832, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1052",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "FedEx",
+      "tier": "Standard",
+      "impact_cents": 26460,
+      "reason": "Invoice INV-5054 billed $579.33 vs contracted $314.73 (+$264.60).",
+      "erp": {"promised": "2026-12-25 12:00", "value_cents": 262271, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1158", "time": "2026-12-23 12:00", "status": "PickedUp"}, {"event_id": "EVT-1159", "time": "2026-12-24 04:00", "status": "InTransit"}, {"event_id": "EVT-1160", "time": "2026-12-25 08:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5054", "billed_cents": 57933, "contracted_cents": 31473, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1014",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "DHL",
+      "tier": "Standard",
+      "impact_cents": 26036,
+      "reason": "Invoice INV-5014 billed $563.95 vs contracted $303.59 (+$260.36).",
+      "erp": {"promised": "2026-12-22 10:00", "value_cents": 252989, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1041", "time": "2026-12-20 10:00", "status": "PickedUp"}, {"event_id": "EVT-1042", "time": "2026-12-21 02:00", "status": "InTransit"}, {"event_id": "EVT-1043", "time": "2026-12-22 06:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5014", "billed_cents": 56395, "contracted_cents": 30359, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1004",
+      "type": "SLA_BREACH",
+      "carrier": "FedEx",
+      "tier": "Standard",
+      "impact_cents": 21935,
+      "reason": "[Standard] Past promised window (2026-12-26 12:00) by 58h and still not delivered.",
+      "erp": {"promised": "2026-12-26 12:00", "value_cents": 274193, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1010", "time": "2026-12-26 22:00", "status": "PickedUp"}, {"event_id": "EVT-1011", "time": "2026-12-27 10:00", "status": "InTransit"}, {"event_id": "EVT-1012", "time": "2026-12-26 14:00", "status": "PickedUp"}],
+      "invoices": [{"invoice_id": "INV-5004", "billed_cents": 32903, "contracted_cents": 32903, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1045",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "UPS",
+      "tier": "Enterprise",
+      "impact_cents": 21313,
+      "reason": "Invoice INV-5047 billed $392.43 vs contracted $179.30 (+$213.13).",
+      "erp": {"promised": "2026-12-25 17:00", "value_cents": 149419, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1135", "time": "2026-12-23 17:00", "status": "PickedUp"}, {"event_id": "EVT-1136", "time": "2026-12-24 09:00", "status": "InTransit"}, {"event_id": "EVT-1137", "time": "2026-12-25 13:00", "status": "Delivered"}, {"event_id": "EVT-1138", "time": "2026-12-24 01:00", "status": "InTransit"}],
+      "invoices": [{"invoice_id": "INV-5047", "billed_cents": 39243, "contracted_cents": 17930, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1027",
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "XPO",
+      "tier": "Enterprise",
+      "impact_cents": 19283,
+      "reason": "Invoice INV-5028 billed $192.83 for a Cancelled order.",
+      "erp": {"promised": "2026-12-28 11:00", "value_cents": 160689, "status": "Cancelled"},
+      "tracking": [{"event_id": "EVT-1082", "time": "2026-12-26 11:00", "status": "Cancelled"}],
+      "invoices": [{"invoice_id": "INV-5028", "billed_cents": 19283, "contracted_cents": 19283, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1042",
+      "type": "SLA_BREACH",
+      "carrier": "DHL",
+      "tier": "Enterprise",
+      "impact_cents": 17980,
+      "reason": "[Enterprise] Delivered 32h after promised window (2026-12-22 14:00 vs 2026-12-23 22:00).",
+      "erp": {"promised": "2026-12-22 14:00", "value_cents": 119867, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1128", "time": "2026-12-20 14:00", "status": "PickedUp"}, {"event_id": "EVT-1129", "time": "2026-12-21 10:00", "status": "InTransit"}, {"event_id": "EVT-1130", "time": "2026-12-23 22:00", "status": "Delivered"}],
+      "invoices": [{"invoice_id": "INV-5044", "billed_cents": 14384, "contracted_cents": 14384, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-1028",
+      "type": "SLA_BREACH",
+      "carrier": "FedEx",
+      "tier": "Standard",
+      "impact_cents": 13131,
+      "reason": "[Standard] Past promised window (2026-12-22 12:00) by 154h and still not delivered.",
+      "erp": {"promised": "2026-12-22 12:00", "value_cents": 164143, "status": "Active"},
+      "tracking": [{"event_id": "EVT-1083", "time": "2026-12-27 02:00", "status": "PickedUp"}, {"event_id": "EVT-1084", "time": "2026-12-27 14:00", "status": "InTransit"}, {"event_id": "EVT-1085", "time": "2026-12-26 18:00", "status": "PickedUp"}],
+      "invoices": [{"invoice_id": "INV-5029", "billed_cents": 19697, "contracted_cents": 19697, "status": "Billed"}]
+    },
+    {
+      "order_id": "ORD-9901",
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "Unknown",
+      "tier": "Unknown",
+      "impact_cents": 10000,
+      "reason": "Orphan record: tracking event EVT-1171 (2026-12-28 14:30) with no matching ERP order.",
+      "erp": null,
+      "tracking": [{"event_id": "EVT-1171", "time": "2026-12-28 14:30", "status": "InTransit"}],
+      "invoices": []
+    },
+    {
+      "order_id": "ORD-9902",
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "Unknown",
+      "tier": "Unknown",
+      "impact_cents": 10000,
+      "reason": "Orphan record: tracking event EVT-1172 (2026-12-28 14:30) with no matching ERP order.",
+      "erp": null,
+      "tracking": [{"event_id": "EVT-1172", "time": "2026-12-28 14:30", "status": "InTransit"}],
+      "invoices": []
+    },
+    {
+      "order_id": "ORD-9903",
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "Unknown",
+      "tier": "Unknown",
+      "impact_cents": 10000,
+      "reason": "Orphan record: tracking event EVT-1173 (2026-12-28 14:30) with no matching ERP order.",
+      "erp": null,
+      "tracking": [{"event_id": "EVT-1173", "time": "2026-12-28 14:30", "status": "InTransit"}],
+      "invoices": []
+    }
+  ],
+  "quarantine": [
+    {"line": 296, "reason": "Unparseable date: 'not-a-date'", "raw": "ORDER|ORD-BAD1|not-a-date|1500.00|USD|Enterprise|FedEx|Active"},
+    {"line": 297, "reason": "Expected 5 fields for TRACK, got 4", "raw": "TRACK|EVT-BAD2|ORD-1005|2026-12-25 10:00"},
+    {"line": 298, "reason": "Unparseable amount: 'INVALID_AMT'", "raw": "INV|INV-BAD3|ORD-1008|INVALID_AMT|USD|400.00|Billed"},
+    {"line": 299, "reason": "Unknown record tag: 'UNKNOWN_TAG'", "raw": "UNKNOWN_TAG|FOO|BAR|BAZ"}
+  ],
+  "emails": {
+    "dispute": "To: Billing Disputes Team <disputes@carrier.example.com>\nSubject: Formal Billing Dispute - Order ORD-1037 ($961.90)\n\nHello UPS Billing Team,\n\nOur automated reconciliation flagged an overcharge on Order ORD-1037.\nDetails: Duplicate invoice INV-5039 billed $961.90 for order ORD-1037.\nTotal disputed amount: $961.90.\n\nPlease issue a credit memo for $961.90 or provide written justification within 5 business days.\n\nRegards,\nSwiftShip Logistics Operations",
+    "customer": "To: Account Stakeholder (Enterprise Tier)\nSubject: Proactive Delivery Update - Order ORD-1039\n\nHello,\n\nWe are writing to provide a proactive update regarding Order ORD-1039 (Carrier: XPO).\nStatus: [Enterprise] Past promised window (2026-12-26 11:00) by 59h and still not delivered.\nEstimated SLA credit / exposure: $1,244.52.\n\nOur operations team has escalated this shipment and will confirm final resolution shortly.\n\nBest regards,\nSwiftShip Logistics Customer Operations"
+  }
+}

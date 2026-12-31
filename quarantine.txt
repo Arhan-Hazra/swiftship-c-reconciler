@@ -1,0 +1,5 @@
+# SwiftShip Quarantine Log (Malformed or Unparseable Records)
+LINE 296 | Unparseable date: 'not-a-date' | RAW: ORDER|ORD-BAD1|not-a-date|1500.00|USD|Enterprise|FedEx|Active
+LINE 297 | Expected 5 fields for TRACK, got 4 | RAW: TRACK|EVT-BAD2|ORD-1005|2026-12-25 10:00
+LINE 298 | Unparseable amount: 'INVALID_AMT' | RAW: INV|INV-BAD3|ORD-1008|INVALID_AMT|USD|400.00|Billed
+LINE 299 | Unknown record tag: 'UNKNOWN_TAG' | RAW: UNKNOWN_TAG|FOO|BAR|BAZ
